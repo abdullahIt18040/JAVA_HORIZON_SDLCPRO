@@ -318,3 +318,61 @@ public class Main {
     }
  }
  ```
+```
+import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.HashSet;
+import java.util.Set;
+
+enum Status{
+    COMPLETE("complete"),
+    ACTIVE("active8898"),
+    PENDING("pending");
+    private final String label;
+    Status(String label) {
+        this.label = label;
+    }
+
+    public String getLabel() {
+        return label;
+    }
+}
+
+enum HttpMethod{
+    GET,POST,PUT,DELETE,UNKNOWN;
+
+    private static final HttpMethod[] VALUES;
+    static {
+        VALUES =values();
+    }
+    public static HttpMethod fromString(String method)
+    {
+        return Arrays.stream(VALUES).filter(m->m.name().equals(method)).findFirst()
+                .orElse(UNKNOWN);
+    }
+}
+public class Main {
+
+
+
+
+    public static void main(String[] args) {
+
+        Set<HttpMethod>methods1 = EnumSet.noneOf(HttpMethod.class);
+        var st = System.nanoTime();
+        methods1.add(HttpMethod.DELETE);
+        var et = System.nanoTime();
+        System.out.println(et-st);
+
+        Set<HttpMethod>methods2 = new HashSet<>();
+        var st1 = System.nanoTime();
+        methods2.add(HttpMethod.DELETE);
+        var et2 = System.nanoTime();
+        System.out.println(et2-st1);
+
+        System.out.println(HttpMethod.fromString("PUT"));
+        System.out.println(Status.ACTIVE.getLabel());
+
+    }
+ }
+```
